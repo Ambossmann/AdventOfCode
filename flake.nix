@@ -7,6 +7,11 @@
       url = "github:cachix/devenv";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -14,16 +19,21 @@
     nixpkgs,
     devenv,
     systems,
+    treefmt-nix,
     ...
   } @ inputs: let
     forEachSystem = nixpkgs.lib.genAttrs (import systems);
+
+    eachSystem = f: nixpkgs.lib.genAttrs (import systems) (system: f nixpkgs.legacyPackages.${system});
+
+    treefmtEval = eachSystem (pkgs: treefmt-nix.lib.evalModule pkgs ./treefmt.nix);
   in {
     packages = forEachSystem (system: {
       devenv-up = self.devShells.${system}.default.config.procfileScript;
       devenv-test = self.devShells.${system}.default.config.test;
     });
 
-    formatter = forEachSystem (system: nixpkgs.legacyPackages.${system}.alejandra);
+    formatter = forEachSystem (system: treefmtEval.${system}.config.build.wrapper);
 
     devShells =
       forEachSystem
@@ -39,6 +49,7 @@
               packages = with pkgs; [
                 graphviz-nox
                 zlib
+                ruff
               ];
 
               env.NIX_LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath (with pkgs; [
@@ -56,15 +67,14 @@
               languages.python = {
                 enable = true;
 
-                package = pkgs.python313;
-                # .withPackages (python-pkgs: with python-pkgs; [
-                #     tkinter
-                # ]);
+                package = pkgs.python314.withPackages (python-pkgs:
+                  with python-pkgs; [
+                    tkinter
+                  ]);
 
-                poetry = {
+                uv = {
                   enable = true;
-                  activate.enable = true;
-                  install.enable = true;
+                  sync.enable = true;
                 };
 
                 libraries = with pkgs; [
