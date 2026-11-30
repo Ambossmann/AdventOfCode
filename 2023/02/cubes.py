@@ -1,9 +1,10 @@
 import re
 
+
 def task1():
     maxCubes = (12, 13, 14)
     sum = 0
-    with open("./2/input.txt", 'r') as input:
+    with open("./2/input.txt", "r") as input:
         for line in input:
             id = int(re.findall("Game ([0-9]+):", line)[0])
             draws = re.findall("[0-9]+ [a-z]+(?:, [0-9]+ [a-z]+)*", line)
@@ -16,9 +17,10 @@ def task1():
                 sum += id
     print(sum)
 
+
 def task2():
     result = 0
-    with open("./2/input.txt", 'r') as input:
+    with open("./2/input.txt", "r") as input:
         for line in input:
             id = int(re.findall("Game ([0-9]+):", line)[0])
             draws = re.findall("[0-9]+ [a-z]+(?:, [0-9]+ [a-z]+)*", line)
@@ -26,8 +28,9 @@ def task2():
             for draw in draws:
                 rgb = parseDraw(draw)
                 minCubes = combineTuples(minCubes, rgb)
-            result += minCubes[0]*minCubes[1]*minCubes[2]
+            result += minCubes[0] * minCubes[1] * minCubes[2]
     print(result)
+
 
 def parseDraw(draw):
     red = re.findall("([0-9]+) red", draw)
@@ -47,11 +50,14 @@ def parseDraw(draw):
         blue = 0
     return red, green, blue
 
+
 def combineTuples(t1, t2):
     return tuple(t1[i] if t1[i] > t2[i] else t2[i] for i in range(len(t1)))
 
+
 def main():
-    task2()       
+    task2()
+
 
 if __name__ == "__main__":
     main()

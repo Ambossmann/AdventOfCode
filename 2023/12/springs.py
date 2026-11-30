@@ -1,14 +1,13 @@
-import re
 import os
-import itertools
+import re
 from functools import cache
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
 
 # unknown_pattern = re.compile(r"\?")
 # broken_pattern = re.compile(r"#+")
+
 
 def task1():
     with open(input_file) as input:
@@ -35,13 +34,14 @@ def task2():
             result += process(springs, pattern)
         return result
 
+
 @cache
 def process(springs, pattern):
     if len(springs) == 0 and len(pattern) == 0:
         return 1
     elif len(springs) == 0:
         return 0
-    
+
     match springs[0]:
         case ".":
             return process(springs[1:], pattern)
@@ -59,13 +59,14 @@ def process(springs, pattern):
 
             if springs[expected_working:].startswith("#"):
                 return 0
-            
+
             if springs[expected_working:].startswith("?"):
-                return process("." + springs[expected_working + 1:], pattern[1:])
-            
+                return process("." + springs[expected_working + 1 :], pattern[1:])
+
             return process(springs[expected_working:], pattern[1:])
         case "?":
             return process(springs[1:], pattern) + process("#" + springs[1:], pattern)
+
 
 # Bruteforce task 1 solution
 # def get_combinations(line):
@@ -84,9 +85,11 @@ def process(springs, pattern):
 #     combination_pattern = tuple(m.end() - m.start() for m in broken_pattern.finditer(combination))
 #     return combination_pattern == pattern
 
+
 def main():
     print(task1())
     print(task2())
+
 
 if __name__ == "__main__":
     main()

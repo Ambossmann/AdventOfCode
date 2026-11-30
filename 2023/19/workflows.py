@@ -2,17 +2,19 @@ import os
 import re
 from queue import Queue
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
+
 
 def task1():
     workflows, parts = load_input()
     return process_parts(workflows, parts)
 
+
 def task2():
     workflows, _ = load_input()
     return process_range(1, 4000, workflows)
+
 
 def process_parts(workflows, parts):
 
@@ -25,8 +27,9 @@ def process_parts(workflows, parts):
         else:
             if workflow_name == "A":
                 accepted.append(part)
-    
+
     return sum(sum(a) for a in accepted)
+
 
 def process_part(workflow, part):
     for instruction in workflow[0]:
@@ -36,11 +39,13 @@ def process_part(workflow, part):
     else:
         return workflow[1]
 
+
 def check_condition(value, comparator, expected):
     if comparator:
         return value < expected
     else:
         return value > expected
+
 
 def process_range(lower, upper, workflows):
 
@@ -48,7 +53,7 @@ def process_range(lower, upper, workflows):
     first = ((lower, upper), (lower, upper), (lower, upper), (lower, upper))
 
     accepted = []
-    
+
     active_ranges.put(first)
 
     range_dict = {first: "in"}
@@ -98,7 +103,7 @@ def process_range(lower, upper, workflows):
         else:
             active_ranges.put(active_range)
             range_dict[active_range] = workflow[1]
-    
+
     result = 0
     for r in accepted:
         c = 1
@@ -106,6 +111,7 @@ def process_range(lower, upper, workflows):
             c *= i[1] - i[0] + 1
         result += c
     return result
+
 
 def load_input():
     workflows = {}
@@ -143,15 +149,19 @@ def load_input():
                             comparator = 1
                     expected = int(i[2])
                     resulting_workflow = i[3]
-                    working_descriptions.append((variable, comparator, expected, resulting_workflow))
+                    working_descriptions.append(
+                        (variable, comparator, expected, resulting_workflow)
+                    )
                 end_workflow = description[-1][4]
                 workflow = (tuple(working_descriptions), end_workflow)
                 workflows[name] = workflow
     return workflows, tuple(parts)
 
+
 def main():
     print(task1())
     print(task2())
+
 
 if __name__ == "__main__":
     main()

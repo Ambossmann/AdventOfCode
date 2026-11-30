@@ -1,6 +1,6 @@
+import itertools
 import os
 import re
-import itertools
 
 __location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")

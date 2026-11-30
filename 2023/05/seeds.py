@@ -1,11 +1,11 @@
-import re
 import os
-import time
+import re
+
 import numpy as np
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
+
 
 def task1():
     with open(input_file) as input:
@@ -13,6 +13,7 @@ def task1():
         mappings = parse_mappings(almanac)
         seeds = list(map(int, re.findall("\d+", almanac.splitlines()[0])))
         return min(seed_to_location(mappings, s) for s in seeds)
+
 
 def task2():
     with open(input_file) as input:
@@ -41,11 +42,12 @@ def task2():
                 print(f"{i}.{j}: {m}")
                 j += 1
             i += 1
-        result = np.min(m[seed_pairs[0]:seed_pairs[0]+seed_pairs[1]])
+        result = np.min(m[seed_pairs[0] : seed_pairs[0] + seed_pairs[1]])
         for i in range(2, len(seed_pairs), 2):
-            j = np.min(m[seed_pairs[i]:seed_pairs[i]+seed_pairs[i+1]])
+            j = np.min(m[seed_pairs[i] : seed_pairs[i] + seed_pairs[i + 1]])
             result = j if j < result else result
         return result
+
 
 def seed_to_location(mappings, seed):
     for m in mappings:
@@ -60,6 +62,7 @@ def seed_to_location(mappings, seed):
                 break
     return seed
 
+
 def parse_mappings(almanac):
     parsed_mappings = []
     maps = re.findall("\w+-to-\w+ map:\n(?:\d+ \d+ \d+\n)+", almanac)
@@ -71,8 +74,10 @@ def parse_mappings(almanac):
         parsed_mappings.append(ma)
     return parsed_mappings
 
+
 def main():
     print(task2())
+
 
 if __name__ == "__main__":
     main()

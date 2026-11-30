@@ -67,7 +67,7 @@ def load_input():
         for i, line in enumerate(grid):
             for j, c in enumerate(line):
                 if c in valid_freqencys:
-                    if not c in antennas_by_freqency:
+                    if c not in antennas_by_freqency:
                         antennas_by_freqency[c] = []
                     antennas_by_freqency[c].append((i, j))
         return grid, antennas_by_freqency

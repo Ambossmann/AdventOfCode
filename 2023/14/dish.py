@@ -2,18 +2,19 @@ import os
 import re
 from functools import cache
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
+
 
 def task1():
     rocks = load_rocks()
 
     roll_north(rocks)
-    
+
     load = calculate_load(rocks)
 
     return load
+
 
 def task2():
     rocks = load_rocks()
@@ -23,7 +24,7 @@ def task2():
     number_of_steps = 1000000000
     for i in range(number_of_steps):
         rocks = spin(rocks)
-        if (rocks in steps):
+        if rocks in steps:
             last_index = steps.index(rocks)
             cycle_length = i - last_index
             last_cycle_start = number_of_steps - ((number_of_steps - last_index) % cycle_length)
@@ -31,20 +32,23 @@ def task2():
             rocks = steps[last_index + last_cycle_length]
             break
         steps.append(rocks)
-    
+
     load = calculate_load(rocks)
 
     return load
 
+
 def load_rocks():
     with open(input_file) as input:
         return input.read()
+
 
 def parse_rocks(rocks_string):
     rocks = []
     for line in rocks_string.splitlines():
         rocks.append(re.findall(r"[#\.O]", line))
     return rocks
+
 
 def calculate_load(rocks_string):
     rocks = parse_rocks(rocks_string)
@@ -55,6 +59,7 @@ def calculate_load(rocks_string):
         load += rocks[i].count("O") * (rock_length - i)
     return load
 
+
 @cache
 def spin(rocks):
     rocks = roll_north(rocks)
@@ -62,6 +67,7 @@ def spin(rocks):
     rocks = roll_south(rocks)
     rocks = roll_east(rocks)
     return rocks
+
 
 @cache
 def roll_north(rocks_string):
@@ -75,8 +81,9 @@ def roll_north(rocks_string):
                     k -= 1
                 rocks[i][j] = "."
                 rocks[k + 1][j] = "O"
-    
+
     return "\n".join("".join(rock) for rock in rocks)
+
 
 @cache
 def roll_south(rocks_string):
@@ -90,8 +97,9 @@ def roll_south(rocks_string):
                     k += 1
                 rocks[i][j] = "."
                 rocks[k - 1][j] = "O"
-    
+
     return "\n".join("".join(rock) for rock in rocks)
+
 
 @cache
 def roll_west(rocks_string):
@@ -105,8 +113,9 @@ def roll_west(rocks_string):
                     k -= 1
                 rocks[j][i] = "."
                 rocks[j][k + 1] = "O"
-    
+
     return "\n".join("".join(rock) for rock in rocks)
+
 
 @cache
 def roll_east(rocks_string):
@@ -120,12 +129,14 @@ def roll_east(rocks_string):
                     k += 1
                 rocks[j][i] = "."
                 rocks[j][k - 1] = "O"
-    
+
     return "\n".join("".join(rock) for rock in rocks)
+
 
 def main():
     print(task1())
     print(task2())
+
 
 if __name__ == "__main__":
     main()

@@ -1,10 +1,9 @@
-import re
 import os
 from collections import Counter
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
+
 
 def task1():
     result = 0
@@ -33,6 +32,7 @@ def task2():
             result += winnings
     return result
 
+
 def hand_value1(hand):
     mcc = Counter(hand).most_common(2)
     hand_type = 0
@@ -57,6 +57,7 @@ def hand_value1(hand):
     hand_value |= card_value1(hand[4])
     return (hand_type, hand_value)
 
+
 def card_value1(card):
     if card == "A":
         return 14
@@ -71,6 +72,7 @@ def card_value1(card):
     else:
         return int(card)
 
+
 def hand_value2(hand):
     mcc = Counter(hand).most_common()
     joker_count = hand.count("J")
@@ -79,7 +81,7 @@ def hand_value2(hand):
         if mcc[0][0] == "J":
             mcc.pop(0)
         mcc[0] = (mcc[0][0], mcc[0][1] + joker_count)
-    
+
     if mcc[0][1] >= 4:
         hand_type = mcc[0][1] + 1
     elif mcc[0][1] == 3:
@@ -101,6 +103,7 @@ def hand_value2(hand):
     hand_value |= card_value2(hand[4])
     return (hand_type, hand_value)
 
+
 def card_value2(card):
     if card == "A":
         return 14
@@ -115,9 +118,11 @@ def card_value2(card):
     else:
         return int(card)
 
+
 def main():
     print(task1())
     print(task2())
+
 
 if __name__ == "__main__":
     main()

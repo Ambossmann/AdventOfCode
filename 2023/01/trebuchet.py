@@ -1,20 +1,23 @@
 import re
 
+
 def task1():
     sum: int = 0
-    with open("./1/input.txt", 'r') as input:
+    with open("./1/input.txt", "r") as input:
         for line in input:
             digits = re.findall("[0-9]", line)
             sum += int(digits[0] + digits[-1])
     print(sum)
 
+
 def task2():
     sum = 0
-    with open("./1/input.txt", 'r') as input:
+    with open("./1/input.txt", "r") as input:
         for line in input:
             digits = re.findall("(?=([0-9]|one|two|three|four|five|six|seven|eight|nine))", line)
             sum += int(parseNum(digits[0]) + parseNum(digits[-1]))
     print(sum)
+
 
 def parseNum(num: str) -> str:
     result: int
@@ -40,8 +43,10 @@ def parseNum(num: str) -> str:
         result = 0
     return str(result)
 
+
 def main():
-    task2()       
+    task2()
+
 
 if __name__ == "__main__":
     main()

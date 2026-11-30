@@ -1,8 +1,7 @@
 import os
 import re
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
 
 RIGHT = (0, 1)
@@ -10,19 +9,22 @@ DOWN = (1, 0)
 LEFT = (0, -1)
 UP = (-1, 0)
 
+
 def task1():
     instructions = load_instructions()
     return dig_hole(instructions)
+
 
 def task2():
     instructions = load_instructions(usehex=True)
     return dig_hole(instructions)
 
+
 def dig_hole(instructions):
-    #computes Area of the Polygon formed by the trenches as explained on https://www.wikihow.com/Calculate-the-Area-of-a-Polygon
+    # computes Area of the Polygon formed by the trenches as explained on https://www.wikihow.com/Calculate-the-Area-of-a-Polygon
 
     corners = []
-    
+
     current = (0, 0)
 
     complete_length = 0
@@ -30,18 +32,19 @@ def dig_hole(instructions):
     corners.append(current)
     for instruction in instructions:
         direction, length = instruction
-        current = tuple(sum(x) for x in zip(current, (length*y for y in direction)))
+        current = tuple(sum(x) for x in zip(current, (length * y for y in direction)))
         corners.insert(0, current)
         complete_length += length
-    
+
     part_result_1 = 0
     part_result_2 = 0
     for i in range(len(corners) - 1):
-        part_result_1 += corners[i][0] * corners[i+1][1]
-        part_result_2 += corners[i][1] * corners[i+1][0]
-    
-    #I Don't know why this works but it does
+        part_result_1 += corners[i][0] * corners[i + 1][1]
+        part_result_2 += corners[i][1] * corners[i + 1][0]
+
+    # I Don't know why this works but it does
     return int((part_result_1 - part_result_2 + complete_length) / 2) + 1
+
 
 def load_instructions(usehex=False):
     instructions = []
@@ -72,12 +75,15 @@ def load_instructions(usehex=False):
             instructions.append((direction, length))
     return instructions
 
+
 def valid_coords(coords, grid):
-    return 0 <= coords[0] < len(grid) and 0 <= coords[1] < len(grid[0]) 
+    return 0 <= coords[0] < len(grid) and 0 <= coords[1] < len(grid[0])
+
 
 def main():
     print(task1())
     print(task2())
+
 
 if __name__ == "__main__":
     main()

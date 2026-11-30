@@ -48,7 +48,7 @@ def main():
     start = time.perf_counter()
     task1_output = task1()
     end = time.perf_counter()
-    print(f"Task 1: Result: {task1_output} Execution time: {timedelta(seconds=end-start)}")
+    print(f"Task 1: Result: {task1_output} Execution time: {timedelta(seconds=end - start)}")
 
 
 if __name__ == "__main__":

@@ -26,7 +26,6 @@ def task2():
     return result
 
 
-
 def load_input_1():
     with open(input_file, encoding="utf-8") as inp:
         return list(
@@ -35,6 +34,7 @@ def load_input_1():
                 re.findall(r"mul\((\d{1,3}),(\d{1,3})\)", inp.read()),
             )
         )
+
 
 def load_input_2():
     with open(input_file, encoding="utf-8") as inp:

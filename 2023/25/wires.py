@@ -1,18 +1,16 @@
 import os
 import re
-from queue import Queue
-import networkx as nx
-import matplotlib.pyplot as plt
-import math
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+import networkx as nx
+
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
+
 
 def task1():
     graph = load_input()
 
-    #Just determined the connecting edges by plotting the graph
+    # Just determined the connecting edges by plotting the graph
     graph.remove_edge("htb", "bbg")
     graph.remove_edge("pjj", "dlk")
     graph.remove_edge("pcc", "htj")
@@ -25,11 +23,14 @@ def task1():
 
     return sizes[0] * sizes[1]
 
+
 def task2():
     pass
 
+
 def valid_coords(coords, grid):
-    return 0 <= coords[0] < len(grid) and 0 <= coords[1] < len(grid[0]) 
+    return 0 <= coords[0] < len(grid) and 0 <= coords[1] < len(grid[0])
+
 
 def load_input():
     graph = nx.Graph()
@@ -41,9 +42,11 @@ def load_input():
 
     return graph
 
+
 def main():
     print(task1())
     print(task2())
+
 
 if __name__ == "__main__":
     main()

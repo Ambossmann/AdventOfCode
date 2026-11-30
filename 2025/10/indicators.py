@@ -18,7 +18,6 @@ def task1():
     total = 0
 
     for target, buttons, _ in machines:
-
         start = tuple(False for _ in range(len(target)))
         depth = {start: 0}
         queue = deque(depth)
@@ -44,7 +43,6 @@ def task2():
     total = 0
 
     for _, buttons, joltage in machines:
-
         syms = symbols(f"b0:{len(buttons)}", integer=True)
         equations = []
         for i, j in enumerate(joltage):
@@ -119,12 +117,12 @@ def main():
     start = time.perf_counter()
     task1_output = task1()
     end = time.perf_counter()
-    print(f"Task 1: Result: {task1_output} Execution time: {timedelta(seconds=end-start)}")
+    print(f"Task 1: Result: {task1_output} Execution time: {timedelta(seconds=end - start)}")
 
     start = time.perf_counter()
     task2_output = task2()
     end = time.perf_counter()
-    print(f"Task 2: Result: {task2_output} Execution time: {timedelta(seconds=end-start)}")
+    print(f"Task 2: Result: {task2_output} Execution time: {timedelta(seconds=end - start)}")
 
 
 if __name__ == "__main__":

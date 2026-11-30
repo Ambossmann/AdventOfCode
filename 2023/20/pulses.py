@@ -1,15 +1,16 @@
+import json
+import math
 import os
 import re
 from queue import Queue
-import json
-import math
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
+
 
 def task1():
     return process()
+
 
 def task2():
     with open(input_file) as input:
@@ -17,6 +18,7 @@ def task2():
         rx_input = re.findall(r"&([a-z]+) -> rx", text)[0]
         rx_input_input = re.findall(rf"&([a-z]+) -> {rx_input}", text)
     return math.lcm(*(find(x) for x in rx_input_input))
+
 
 def process():
     connections, types, state = load_input()
@@ -28,17 +30,18 @@ def process():
     for i in range(number_of_steps):
         encoded = json.dumps(state, sort_keys=True).encode()
         pulse, _ = process_button_press(connections, types, state)
-        if (encoded in steps):
+        if encoded in steps:
             last_index = steps.index(encoded)
-            cycle = pulses[last_index:len(steps)+1]
-            while (len(pulses) < number_of_steps):
+            cycle = pulses[last_index : len(steps) + 1]
+            while len(pulses) < number_of_steps:
                 pulses += cycle
             break
         pulses.append(pulse)
         steps.append(encoded)
-    
+
     low, high = zip(*pulses[:number_of_steps])
     return sum(low) * sum(high)
+
 
 def find(target):
     connections, types, state = load_input()
@@ -47,6 +50,7 @@ def find(target):
     while not process_button_press(connections, types, state, target=target)[1]:
         i += 1
     return i
+
 
 def process_button_press(connections, types, state, target=None):
 
@@ -58,7 +62,7 @@ def process_button_press(connections, types, state, target=None):
     for c in connections["broadcaster"]:
         signals.put((c, 0, "broadcaster"))
         sent[0] += 1
-    
+
     while not signals.empty():
         name, signal_type, sender = signals.get()
         if types[name]:
@@ -71,7 +75,7 @@ def process_button_press(connections, types, state, target=None):
                     sent[new_state] += 1
                     if (not new_state) and c == target:
                         target_hit = True
-                    
+
         else:
             state[name][sender] = signal_type
             new_pulse = int(not all(state[name].values()))
@@ -81,8 +85,9 @@ def process_button_press(connections, types, state, target=None):
                 sent[new_pulse] += 1
                 if (not new_pulse) and c == target:
                     target_hit = True
-    
+
     return sent, target_hit
+
 
 def load_input():
     connections = {}
@@ -104,7 +109,7 @@ def load_input():
                     inputs = conjunction_inputs.get(c, [])
                     inputs.append(name)
                     conjunction_inputs[c] = inputs
-        
+
         for name in connections.keys():
             if types[name]:
                 state.append((name, 0))
@@ -115,9 +120,11 @@ def load_input():
 
     return connections, types, dict(state)
 
+
 def main():
     print(task1())
     print(task2())
+
 
 if __name__ == "__main__":
     main()

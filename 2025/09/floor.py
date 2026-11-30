@@ -2,10 +2,8 @@ import os
 import re
 import time
 from datetime import timedelta
-from functools import reduce
 from itertools import chain, combinations, islice, pairwise
 from math import sqrt
-from operator import itemgetter, mul
 
 __location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
@@ -114,12 +112,12 @@ def main():
     start = time.perf_counter()
     task1_output = task1()
     end = time.perf_counter()
-    print(f"Task 1: Result: {task1_output} Execution time: {timedelta(seconds=end-start)}")
+    print(f"Task 1: Result: {task1_output} Execution time: {timedelta(seconds=end - start)}")
 
     start = time.perf_counter()
     task2_output = task2()
     end = time.perf_counter()
-    print(f"Task 2: Result: {task2_output} Execution time: {timedelta(seconds=end-start)}")
+    print(f"Task 2: Result: {task2_output} Execution time: {timedelta(seconds=end - start)}")
 
 
 if __name__ == "__main__":

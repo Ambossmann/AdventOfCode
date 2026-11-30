@@ -1,8 +1,7 @@
 import os
 import re
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
 
 RIGHT = (0, 1)
@@ -10,9 +9,11 @@ DOWN = (1, 0)
 LEFT = (0, -1)
 UP = (-1, 0)
 
+
 def task1():
     mirrors = load_mirrors()
     return simulate_beams(mirrors, (0, 0), RIGHT)
+
 
 def task2():
     mirrors = load_mirrors()
@@ -24,7 +25,8 @@ def task2():
         result = max(result, simulate_beams(mirrors, (0, i), DOWN))
         result = max(result, simulate_beams(mirrors, (0, len(mirrors) - 1), UP))
     return result
-                
+
+
 def simulate_beams(mirrors, start_coords, start_direction):
     tiles = [[[] for j in range(len(mirrors[0]))] for i in range(len(mirrors))]
 
@@ -46,7 +48,7 @@ def simulate_beams(mirrors, start_coords, start_direction):
                     else:
                         direction = LEFT
                         propgate_beam(mirrors, tiles, beams, beam, direction)
-                        
+
                         direction = RIGHT
                         propgate_beam(mirrors, tiles, beams, beam, direction)
 
@@ -57,10 +59,10 @@ def simulate_beams(mirrors, start_coords, start_direction):
                     else:
                         direction = UP
                         propgate_beam(mirrors, tiles, beams, beam, direction)
-                        
+
                         direction = DOWN
                         propgate_beam(mirrors, tiles, beams, beam, direction)
-                
+
                 case "\\":
                     if direction == RIGHT:
                         direction = DOWN
@@ -84,9 +86,9 @@ def simulate_beams(mirrors, start_coords, start_direction):
                         direction = RIGHT
 
                     propgate_beam(mirrors, tiles, beams, beam, direction)
-            
+
             beams.remove(beam)
-    
+
     result = 0
 
     for i in range(len(tiles)):
@@ -95,16 +97,19 @@ def simulate_beams(mirrors, start_coords, start_direction):
                 result += 1
 
     return result
-                        
+
+
 def valid_coords(coords, mirrors):
-    return 0 <= coords[0] < len(mirrors) and 0 <= coords[1] < len(mirrors[0])         
+    return 0 <= coords[0] < len(mirrors) and 0 <= coords[1] < len(mirrors[0])
+
 
 def propgate_beam(mirrors, tiles, beams, beam, direction):
     new_coords = tuple(sum(x) for x in zip(beam[0], direction))
     if valid_coords(new_coords, mirrors):
-        if not direction in tiles[new_coords[0]][new_coords[1]]:
+        if direction not in tiles[new_coords[0]][new_coords[1]]:
             beams.append((new_coords, direction))
             tiles[new_coords[0]][new_coords[1]].append(direction)
+
 
 def load_mirrors():
     with open(input_file) as input:
@@ -115,6 +120,7 @@ def load_mirrors():
 def main():
     print(task1())
     print(task2())
+
 
 if __name__ == "__main__":
     main()

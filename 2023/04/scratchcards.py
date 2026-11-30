@@ -1,9 +1,9 @@
-import re
 import os
+import re
 
-__location__ = os.path.realpath(
-    os.path.join(os.getcwd(), os.path.dirname(__file__)))
+__location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
 input_file = os.path.join(__location__, "input.txt")
+
 
 def task1():
     result = 0
@@ -22,12 +22,13 @@ def task1():
             result += value
     return result
 
+
 def task2():
     with open(input_file) as input:
         lines = input.readlines()
         count = []
         length = len(lines)
-        for i in range(1, length+1):
+        for i in range(1, length + 1):
             count.append(1)
         for line in lines:
             value = 0
@@ -40,11 +41,13 @@ def task2():
                     value += 1
             for i in range(0, value):
                 if i <= length:
-                    count[id+i] += count[id-1]
+                    count[id + i] += count[id - 1]
     return sum(count)
+
 
 def main():
     print(task2())
+
 
 if __name__ == "__main__":
     main()
