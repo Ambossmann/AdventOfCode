@@ -72,6 +72,8 @@
                     tkinter
                   ]);
 
+                venv.enable = true;
+
                 uv = {
                   enable = true;
                   sync.enable = true;
