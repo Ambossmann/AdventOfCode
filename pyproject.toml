@@ -18,6 +18,7 @@ dependencies = [
     "scipy>=1.16.3,<2",
     "pygraphviz>=2,<3",
     # "python-sat[aiger, approxmc, pblib]>=1.8.dev24,<2",
+    "frozendict>=2.5.1",
 ]
 
 [tool.ruff]
