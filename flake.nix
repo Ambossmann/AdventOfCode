@@ -80,7 +80,11 @@
                 };
 
                 libraries = with pkgs; [
+                  glib
                   graphviz-nox
+                  libxext
+                  libx11
+                  libxrender
                   zlib
                 ];
               };
